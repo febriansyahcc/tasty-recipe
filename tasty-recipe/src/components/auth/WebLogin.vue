@@ -7,8 +7,10 @@
         <p>Welcome back! Please enter your details.</p>
       </div>
       <form>
-        <div class="my-4"><!-- Email --></div>
-        <div class="my-4"><!-- Password --></div>
+        <div class="my-4"><base-input type="email" identity="email" placeholder="Your Username" label="Email"></base-input></div>
+        <div class="my-4"><base-input type="password" identity="password" placeholder="Your Password" label="Password"></base-input></div>
+        <base-button class="login w-100 my-3">Login
+        </base-button>
       </form>
       <div class="text-center mt-4">
         <p class="fw-semibold">
@@ -22,3 +24,7 @@
     </div>
   </div>
 </template>
+<script setup>
+import BaseInput from "../base/BaseInput.vue"
+import BaseButton from "../ui/BaseButton.vue"
+</script>

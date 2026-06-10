@@ -1,7 +1,7 @@
 <template>
   <div>
     <header-web></header-web>
-    <home-page></home-page>
+    <router-view></router-view>
     <footer-web></footer-web>
   </div>
 </template>

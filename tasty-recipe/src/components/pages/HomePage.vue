@@ -11,10 +11,13 @@
             </p>
         </div>
         <!-- Recipe List Component -->
-         <recipe-list></recipe-list>
+         <recipe-list :recipes="recipeList"></recipe-list>
     </div>
 </template>
 
 <script setup>
 import RecipeList from "../recipe/RecipeList.vue"
+import RECIPE_DATA from "../../recipe.js"
+
+const recipeList = RECIPE_DATA
 </script>

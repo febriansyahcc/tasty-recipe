@@ -4,8 +4,11 @@
             {{ label }} <span style="color: #cb3a31">*</span>
         </label>
         <slot></slot>
-        <input :class="[{'d-none': isImage }, 'form-control']" :type="type" :id="identity" :placeholder="placeholder" :value="modelValue"
-            :readonly="readonly === '1'" />
+        <input :class="[{'d-none': isImage }, 'form-control']" :type="type" :id="identity" :placeholder="placeholder"  
+            :readonly="readonly === '1'"
+            :value="modelValue" @input="$emit('update:modelValue', $event.target.value)"
+            @keyup="$emit('keyInput', $event.target.value)"
+            />
     </div>
 </template>
 <script setup>
@@ -13,8 +16,9 @@ defineProps({
     type: { type: String, require: true },
     label: { type: String, require: true },
     identity: { type: String, require: true },
-    placeholder: { type: String, require: false },
+    placeholder: { type: String },
     readonly: { type: String, require: true, default: "0" }, 
     isImage: { type: Boolean, require: true, default: false },
+    modelValue: { type: [String, Number] }
 })
 </script>

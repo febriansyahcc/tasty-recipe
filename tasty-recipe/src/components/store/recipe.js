@@ -38,7 +38,7 @@ export default {
                 const { data } = await axios.get(
                     `https://recipe-vue-batch2-default-rtdb.firebaseio.com/recipes/${payload}.json`,
                 );
-                commit("setRecipeDetail", { data });
+                commit("setRecipeDetail", data);
             } catch (err) {
                 console.log(err);
             }

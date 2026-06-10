@@ -2,6 +2,7 @@ import './assets/main.css'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import { createRouter, createWebHistory } from 'vue-router'
 import { routes } from './routes.js'
+import { store } from './components/store/index.js'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -21,4 +22,7 @@ app.use(router)
 
 // 2. MOUNT TO DOM LAST
 app.mount('#app') 
+
+app.use(store)
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
+

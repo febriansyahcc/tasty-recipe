@@ -11,13 +11,25 @@
             </p>
         </div>
         <!-- Recipe List Component -->
-         <recipe-list :recipes="recipeList"></recipe-list>
+        <recipe-list :recipes="recipeList" v-if="recipeListStatus"></recipe-list>
     </div>
 </template>
 
 <script setup>
-import RecipeList from "../recipe/RecipeList.vue"
-import RECIPE_DATA from "../../recipe.js"
+import RecipeList from "../recipe/RecipeList.vue";
+import { onMounted, ref } from "vue";
+import { useStore } from "vuex";
+const store = useStore();
+const recipeListStatus = ref(false);
+const recipeList = ref();
 
-const recipeList = RECIPE_DATA
+onMounted(async () => {
+    try {
+        await store.dispatch("recipe/getRecipeData");
+        recipeListStatus.value = true;
+        recipeList.value = store.state.recipe.recipes;
+    } catch (error) {
+        console.log(error);
+    }
+});
 </script>

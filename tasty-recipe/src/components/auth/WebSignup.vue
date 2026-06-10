@@ -47,6 +47,6 @@
     </div>
 </template>
 <script setup>
-import BaseInput from "../base/BaseInput.vue"
+import BaseInput from "../ui/BaseInput.vue"
 import BaseButton from "../ui/BaseButton.vue"
 </script>

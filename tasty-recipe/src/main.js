@@ -1,7 +1,7 @@
 import './assets/main.css'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import { createRouter, createWebHistory } from 'vue-router'
-import routes from './routes.js'
+import { routes } from './routes.js'
 
 const router = createRouter({
     history: createWebHistory(),

@@ -15,7 +15,7 @@ import PersonalInfo from "../user/PersonalInfo.vue"
 import UserRecipe from "../user/UserRecipe.vue"
 
 import { useRoute } from "vue-router"
-import { computed } from "vue"
+import { computed } from "vue" 
 const route = useRoute();
 const component = {
     "personal-info": PersonalInfo,

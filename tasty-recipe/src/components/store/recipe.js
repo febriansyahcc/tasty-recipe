@@ -22,7 +22,7 @@ export default {
         async getRecipeData({ commit }) {
             try {
                 const { data } = await axios.get(
-                    "https://recipe-vue-batch2-default-rtdb.firebaseio.com/recipes.json",
+                    "https://vue-js-project-1f047-default-rtdb.firebaseio.com/recipes.json",
                 );
                 const arr = [];
                 for (let key in data) {
@@ -36,7 +36,7 @@ export default {
         async getRecipeDetail({ commit }, payload) {
             try {
                 const { data } = await axios.get(
-                    `https://recipe-vue-batch2-default-rtdb.firebaseio.com/recipes/${payload}.json`,
+                    `https://vue-js-project-1f047-default-rtdb.firebaseio.com/recipes/${payload}.json`,
                 );
                 commit("setRecipeDetail", data);
             } catch (err) {

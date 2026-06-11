@@ -3,10 +3,17 @@
         <ul class="list-group">
             <li class="list-group-item">
                 <div class="d-flex align-items-center">
-                    <img src="" alt="Profile" width="36" height="36" class="rounded-circle" style="object-fit: cover" />
+                    <img :src="userData.imageLink" alt="Profile" width="36" height="36" class="rounded-circle"
+                        style="object-fit: cover" />
                     <div class="ps-3">
-                        <p class="my-0 fs-5 fw-semibold">Jack Daniel</p>
-                        <p class="my-0 fs-6 text-secondary">jackdaniel@mail.com</p>
+                        <p class="my-0 fs-5 fw-semibold">
+                            {{ userData.firstname }} {{ userData.lastname }}
+                        </p>
+
+                        <p class="my-0 fs-6 text-secondary">
+
+                            {{ userData.email }}
+                        </p>
                     </div>
                 </div>
             </li>
@@ -38,8 +45,18 @@
 </style>
 
 <script setup>
+import { computed } from 'vue'
+import { useStore } from 'vuex'
+
 const emit = defineEmits(['changeComponent'])
 const menuClicked = option => {
     emit("changeComponent", option)
 }
+
+const store = useStore()
+const userData = computed(() => {
+    console.log(store.state.auth.userLogin)
+    return store.state.auth.userLogin
+})
+
 </script>

@@ -42,7 +42,7 @@ export default {
                     password: payload.password,
                     returnSecureToken: true,
                 });
-                
+
                 const userRecord = {
                     userId: data.localId,
                     firstname: payload.firstname,
@@ -50,22 +50,22 @@ export default {
                     email: payload.email,
                     imageLink: payload.imageLink,
                 };
-                
+
                 await axios.post(
-                    "https://recipe-vue-batch2-default-rtdb.firebaseio.com/user.json",
-                    userRecord
+                     `https://vue-js-project-1f047-default-rtdb.firebaseio.com/user.json?auth=${data.idToken}`,
+                     userRecord
                 );
-                
+
                 commit("setToken", {
                     idToken: data.idToken,
                     expiresIn: new Date().getTime() + Number.parseInt(data.expiresIn) * 1000
                 });
-                
+
                 commit("setUserLogin", {
                     userData: userRecord,
                     loginStatus: true
                 });
-                
+
                 Cookies.set("UID", data.localId);
             } catch (err) {
                 console.log(err);
@@ -84,22 +84,56 @@ export default {
                     idToken: data.idToken,
                     expiresIn: new Date().getTime() + Number.parseInt(data.expiresIn) * 1000
                 });
-                await dispatch("getUser", data.localId)
+                Cookies.set("UID", data.localId);
+                await dispatch("getUser", { uid: data.localId, email: payload.email })
             } catch (err) {
                 console.log(err)
             }
         },
         async getUser({ commit }, payload) {
             try {
+                let uid = typeof payload === "object" ? payload.uid : payload;
+                let email = typeof payload === "object" ? payload.email : null;
+
                 const { data } = await axios.get(
-                    `https://recipe-vue-batch2-default-rtdb.firebaseio.com/user.json`)
+                    `https://vue-js-project-1f047-default-rtdb.firebaseio.com/user.json`)
+                
+                let found = false;
                 for (let key in data) {
-                    if (data[key].userId === payload) {
-                        Cookies.set("UID", data[key].userId)
+                    const matchByUid = data[key].userId === uid;
+                    const matchByEmail = email && data[key].email === email;
+
+                    if (matchByUid || matchByEmail) {
+                        if (data[key].userId !== uid) {
+                            // Auto-fix: update the stored userId to match current project's auth UID
+                            await axios.patch(
+                                `https://vue-js-project-1f047-default-rtdb.firebaseio.com/user/${key}.json`,
+                                { userId: uid }
+                            );
+                            data[key].userId = uid;
+                        }
+                        Cookies.set("UID", uid)
                         commit("setUserLogin",
                             { userData: data[key], loginStatus: true }
                         )
+                        found = true;
+                        break;
                     }
+                }
+
+                if (!found && email) {
+                    // No database record found — commit basic info from auth token
+                    commit("setUserLogin", {
+                        userData: {
+                            userId: uid,
+                            email: email,
+                            firstname: email.split("@")[0],
+                            lastname: "",
+                            username: email.split("@")[0],
+                            imageLink: ""
+                        },
+                        loginStatus: true
+                    })
                 }
             } catch (err) {
                 console.log(err)

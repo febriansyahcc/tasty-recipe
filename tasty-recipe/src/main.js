@@ -17,12 +17,12 @@ import App from './App.vue'
 
 const app = createApp(App)
 
-// 1. ATTACH ROUTER FIRST
-app.use(router) 
+// 1. ATTACH ROUTER AND STORE FIRST
+app.use(router)
+app.use(store)
 
 // 2. MOUNT TO DOM LAST
-app.mount('#app') 
+app.mount('#app')
 
-app.use(store)
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 

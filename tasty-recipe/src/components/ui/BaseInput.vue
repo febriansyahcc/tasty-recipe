@@ -2,8 +2,8 @@
     <div>
         <label :for="identity" class="fw-semibold">
             {{ label }} <span style="color: #cb3a31">*</span>
+            <slot></slot>
         </label>
-        <slot></slot>
         <input :class="[{'d-none': isImage }, 'form-control']" :type="type" :id="identity" :placeholder="placeholder"  
             :readonly="readonly === '1'"
             :value="modelValue" @input="$emit('update:modelValue', $event.target.value)"

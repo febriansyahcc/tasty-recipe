@@ -6,18 +6,18 @@
                 <h2 class="mt-4">Create your account</h2>
                 <p>Enter your details to use all the app features.</p>
             </div>
-            <form class="mt-3">
+            <form class="mt-3" @submit.prevent="register">
                 <div class="row">
                     <div class="col-md-6">
-                        <base-input type="text" identity="firstname" placeholder="Ex: Jack" label="Firstname">
+                        <base-input type="text" identity="firstname" v-model="signupData.firstname" placeholder="Ex: Jack" label="Firstname">
                         </base-input>
                     </div>
-                    <div class="col-md-6"><base-input type="text" identity="lastname" placeholder="Ex: Doe"
+                    <div class="col-md-6"><base-input type="text" identity="lastname" v-model="signupData.lastname" placeholder="Ex: Doe"
                             label="Lastname"></base-input></div>
                 </div>
-                <div class="my-4"><base-input type="email" identity="email" placeholder="Ex: jack.doe@example.com"
+                <div class="my-4"><base-input type="email" identity="email" v-model="signupData.email" placeholder="Ex: jack.doe@example.com"
                         label="Email"></base-input></div>
-                <div class="my-4"> <base-input type="password" identity="password" placeholder="Enter your password"
+                <div class="my-4"> <base-input type="password" identity="password" v-model="signupData.password" placeholder="Enter your password"
                         @keyInput="passwordCheck" label="Password"></base-input>
                     <p class="text-danger mt-1 fw-medium" :style="{ display: passwordStatusDisplay }">
                         The password field must be at least 8 characters
@@ -36,11 +36,11 @@
                     </p>
                 </div>
                 <div class="my-4">
-                    <base-input type="file" identity="recipeImage" label="Profile Photo" isImage="true"
+                    <base-input type="file" identity="recipeImage" label="Profile Photo" :isImage="true"
                         @input="checkImage">
                         <div>
                             <div class="border p-1 mt-2 rounded-circle">
-                                <img :src="signupData.imageLink" class="rounded-circle" width="140" height="150"
+                                <img :src="signupData.imageLink || placeholderAvatar" class="rounded-circle" width="140" height="150"
                                     style="object-fit: cover" />
                             </div>
                             <div class="text-center" style="transform: translateY(-24px)">
@@ -64,8 +64,14 @@
 <script setup>
 import BaseInput from "../ui/BaseInput.vue"
 import BaseButton from "../ui/BaseButton.vue"
+import placeholderAvatar from "../../assets/images/placeholder_avatar.png"
 
 import { reactive, ref } from "vue";
+import { useStore } from "vuex";
+import { useRouter } from "vue-router";
+
+const store = useStore();
+const router = useRouter();
 const signupData = reactive({
     firstname: "",
     lastname: "",
@@ -110,5 +116,14 @@ const checkImage = (e) => {
     reader.addEventListener("load", () => {
         signupData.imageLink = reader.result;
     });
+};
+
+const register = async () => {
+    try {
+        await store.dispatch("auth/getRegisterData", signupData);
+        router.push("/");
+    } catch (err) {
+        console.log(err);
+    }
 };
 </script>

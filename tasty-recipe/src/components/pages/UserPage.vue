@@ -1,7 +1,7 @@
 <template>
     <div class="container-md my-5 py-5">
         <div class="row">
-            <user-menu @changeComponent="$router.push($event)"></user-menu>
+            <user-menu @changeComponent="$router.push({ name: 'userPage', params: { component: $event } })"></user-menu>
             <div class="col-lg-9">
                 <component :is="component[getRoute]"></component>
             </div>

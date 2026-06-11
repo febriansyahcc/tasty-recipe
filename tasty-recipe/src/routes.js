@@ -7,7 +7,7 @@ import Cookies from "js-cookie"
 import { store } from "./components/store/index";
 import NewRecipePage from './components/pages/NewRecipePage.vue'
 
-const checkAuth = () => {
+const checkAuth = async () => {
     const jwtCookie = Cookies.get("jwt");
     const expirationDate = Cookies.get("tokenExpirationDate");
     const userId = Cookies.get("UID");
@@ -18,7 +18,7 @@ const checkAuth = () => {
                 idToken: jwtCookie,
                 expiresIn: expirationDate,
             });
-            store.dispatch("auth/getUser", userId);
+            await store.dispatch("auth/getUser", userId);
             return true;
         } else {
             store.commit("auth/setUserLogout");
@@ -31,22 +31,22 @@ const checkAuth = () => {
 
 export const routes = [
     {
-        path: '/', name: 'homePage', component: HomePage, beforeEnter: () => {
-            checkAuth();
+        path: '/', name: 'homePage', component: HomePage, beforeEnter: async () => {
+            await checkAuth();
         },
     },
     { path: '/login', name: 'login', component: LoginPage },
     { path: '/signup', name: 'signup', component: SignupPage },
     { path: '/recipe/:id', name: 'detailPage', component: DetailPage },
     {
-        path: "/user/:component", name: "userPage", component: UserPage, beforeEnter: (to, from, next) => {
-            checkAuth() ? next() : next({ name: "login" });
+        path: "/user/:component", name: "userPage", component: UserPage, beforeEnter: async (to, from, next) => {
+            (await checkAuth()) ? next() : next({ name: "login" });
         },
     },
     {
         path: "/new-recipe", name: "newRecipePage", component: NewRecipePage,
-        beforeEnter: (to, from, next) => {
-            checkAuth() ? next() : next({ name: "login" });
+        beforeEnter: async (to, from, next) => {
+            (await checkAuth()) ? next() : next({ name: "login" });
         },
     },
 ]

@@ -1,6 +1,6 @@
 <template>
   <li class="list-group-item">
-    <form @submit.prevent="submitForm">
+    <form @submit.prevent="addNewRecipe">
       <!-- General Information Start -->
       <div>
         <p class="my-3 fs-5 fw-semibold">General Information</p>
@@ -108,6 +108,7 @@
               placeholder="0"
               label="Total Time"
               v-model="formData.totalTime"
+              @totalTimeFocus="totalTime" readonly="1"
             ></base-input>
           </div>
           <!-- Total Time End -->
@@ -126,25 +127,25 @@
         </p>
         <div>
           <div
-            v-for="(ingredient, index) in formData.ingredients"
-            :key="index"
+            v-for="count in ingredientCount"
+            :key="count"
             class="mb-3 row"
           >
             <!-- Ingredient Input (8) -->
             <div class="col-lg-11 col-11">
               <base-input
                 type="text"
-                :identity="'ingredient-' + index"
+                :identity="'ingredient-' + count"
                 placeholder="Ex: 1 cup sugar"
                 label=""
-                v-model="formData.ingredients[index]"
+                v-model="formData.ingredients[count - 1]"
               ></base-input>
             </div>
             <!-- Ingredient Input End -->
             <div
               class="col-lg-1 col-1 col-form-label align-self-end delete-ingredient"
-              style="color: #cb3a31; cursor: pointer"
-              @click="removeIngredient(index)"
+              style="color: #cb3a31; cursor: pointer" v-if="ingredientCount > 1"
+              @click="removeIngredient(count - 1)"
             >
               <i class="fa-regular fa-trash-can px-1"></i
               ><span class="d-none d-md-inline">Delete</span>
@@ -155,7 +156,7 @@
         <base-button
           class="new-ingredient-btn px-3 py-2"
           type="button"
-          @click="addIngredient"
+          @clickButton="addIngredient"
         >Add More</base-button>
         <!-- Add More Button End -->
       </div>
@@ -171,25 +172,25 @@
         </p>
         <div>
           <div
-            v-for="(direction, index) in formData.directions"
-            :key="index"
+            v-for="count in directionCount"
+            :key="count"
             class="mb-3 row"
           >
             <!-- Direction Input (10) -->
             <div class="col-lg-11 col-11">
               <base-input
                 type="text"
-                :identity="'direction-' + index"
+                :identity="'direction-' + count"
                 placeholder="Ex: Mix flour and sugar together"
                 label=""
-                v-model="formData.directions[index]"
+                v-model="formData.directions[count - 1]"
               ></base-input>
             </div>
             <!-- Direction Input End -->
             <div
               class="col-lg-1 col-1 col-form-label align-self-end delete-ingredient"
-              style="color: #cb3a31; cursor: pointer"
-              @click="removeDirection(index)"
+              style="color: #cb3a31; cursor: pointer" v-if="directionCount > 1"
+              @click="removeDirection(count - 1)"
             >
               <i class="fa-regular fa-trash-can px-1"></i
               ><span class="d-none d-md-inline">Delete</span>
@@ -226,13 +227,14 @@
 </template>
 
 <script setup>
-import { reactive } from "vue"
+import { reactive, ref } from "vue"
 import { useRouter } from "vue-router"
 import BaseInput from "../ui/BaseInput.vue"
 import BaseTextArea from "../ui/BaseTextArea.vue"
 import BaseSelect from "../ui/BaseSelect.vue"
 import BaseButton from "../ui/BaseButton.vue"
 import placeholderAvatar from "../../assets/images/placeholder_avatar.png"
+import { useStore } from "vuex"
 
 const router = useRouter()
 
@@ -250,25 +252,41 @@ const formData = reactive({
 
 const addIngredient = () => {
   formData.ingredients.push("")
+  ingredientCount.value++
 }
 const removeIngredient = (index) => {
   if (formData.ingredients.length > 1) {
     formData.ingredients.splice(index, 1)
+    ingredientCount.value--
   }
 }
 
 const addDirection = () => {
   formData.directions.push("")
+  directionCount.value++
 }
-const removeDirection = (index) => {
+const removeDirection = (index) => { 
   if (formData.directions.length > 1) {
     formData.directions.splice(index, 1)
+    directionCount.value--
   }
 }
 
+ 
+
+const store = useStore() 
+
+const addNewRecipe = async () => {
+  formData.totalTime = parseInt(formData.prepTime) + parseInt(formData.cookTime)
+  await store.dispatch("recipe/addNewRecipe", formData);
+  router.push("/user/user-recipe");
+}
+
+const ingredientCount = ref(1)
+const directionCount = ref(1)
+
 const checkImage = (e) => {
   const file = e.target.files[0]
-  if (!file) return
   const reader = new FileReader()
   reader.readAsDataURL(file)
   reader.addEventListener("load", () => {
@@ -276,7 +294,4 @@ const checkImage = (e) => {
   })
 }
 
-const submitForm = () => {
-  console.log("Submit:", formData)
-}
-</script>
+</script>

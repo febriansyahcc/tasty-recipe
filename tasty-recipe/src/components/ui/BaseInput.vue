@@ -7,7 +7,7 @@
         <input :class="[{'d-none': isImage }, 'form-control']" :type="type" :id="identity" :placeholder="placeholder"  
             :readonly="readonly === '1'"
             :value="modelValue" @input="$emit('update:modelValue', $event.target.value)"
-            @keyup="$emit('keyInput', $event.target.value)"
+            @keyup="$emit('keyInput', $event.target.value)" @focus="$emit('totalTimeFocus', $event.target.value)"
             />
     </div>
 </template>

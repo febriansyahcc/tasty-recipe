@@ -43,8 +43,9 @@
                 </div>
                 <p class="my-3">Recipe By {{ recipeDetail.username }}</p>
                 <div>
-                    <button class="btn fav-btn px-3 py-2 rounded-pill">
-                        <i class="far fa-heart pe-2"></i>Add To Favorite
+                    <button class="btn fav-btn px-3 py-2 rounded-pill" @click="toggleFavorite">
+                        <i class="pe-2" :class="isFavorite ? 'fas fa-heart' : 'far fa-heart'"></i>
+                        {{ isFavorite ? 'Remove From Favorite' : 'Add To Favorite' }}
                     </button>
                 </div>
             </div>
@@ -63,13 +64,26 @@
 import RecipeDirections from "./RecipeDirections.vue"
 import RecipeIngredients from "./RecipeIngredients.vue"
 import { computed, onMounted } from "vue"
-import { useRoute } from "vue-router"
+import { useRoute, useRouter } from "vue-router"
 import { useStore } from "vuex"
 const store = useStore()
 const route = useRoute()
+const router = useRouter()
 const recipeDetail = computed(() => {
     return store.state.recipe.recipeDetail
 })
+const isFavorite = computed(() => {
+    const userId = store.state.auth.userLogin?.userId
+    if (!userId) return false
+    return recipeDetail.value?.likes?.includes(userId) || false
+})
+const toggleFavorite = async () => {
+    if (!store.state.auth.isLogin) {
+        router.push("/login")
+        return
+    }
+    await store.dispatch("recipe/toggleFavorite", route.params.id)
+}
 onMounted(async () => {
     await store.dispatch("recipe/getRecipeDetail", route.params.id)
 })

@@ -1,7 +1,7 @@
 import './assets/main.css'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import { createRouter, createWebHistory } from 'vue-router'
-import { routes } from './routes.js'
+import { routes, checkAuth } from './routes.js'
 import { store } from './components/store/index.js'
 
 const router = createRouter({
@@ -10,6 +10,10 @@ const router = createRouter({
     scrollBehavior(to, from, savedPosition) {
         return { top: 0 }
     }
+})
+
+router.beforeEach(async (to, from) => {
+    await checkAuth()
 })
 
 import { createApp } from 'vue'

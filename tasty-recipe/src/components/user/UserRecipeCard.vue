@@ -14,9 +14,9 @@
             <img :src="recipe.imageLink" :alt="recipe.name" width="90" height="80" class="rounded" style="object-fit: cover">
           </div>
         </div>
-        <div class="d-flex justify-content-between mt-3 pt-3 border-top">
-          <button class="btn delete-btn px-3 py-2 rounded-pill" @click="$emit('btnRemove')" >{{ buttonName[0] }}</button>
-          <button class="btn edit-btn px-3 py-2 rounded-pill"  >{{ buttonName[1] }}</button>
+        <div class="d-flex justify-content-between mt-3 pt-3 border-top" v-if="buttonName && buttonName.length > 0">
+          <button v-if="buttonName[0]" class="btn delete-btn px-3 py-2 rounded-pill" @click="$emit('btnRemove')" >{{ buttonName[0] }}</button>
+          <button v-if="buttonName[1]" class="btn edit-btn px-3 py-2 rounded-pill" @click="$emit('btnEdit')" >{{ buttonName[1] }}</button>
         </div>
       </div>
     </div>

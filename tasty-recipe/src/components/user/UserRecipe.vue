@@ -18,8 +18,8 @@
       <div class="row">
         <!-- User Recipe Card -->
         <user-recipe-card v-for="recipe in recipes" :key="recipe.id" :recipe="recipe" :buttonName="['Delete', 'Edit']"
-          @btnRemove="deleteRecipe(recipe.id)">
-          <p>{{ new Date(recipe.createAt).toLocaleDateString() }}</p>
+          @btnRemove="deleteRecipe(recipe.id)" @btnEdit="editRecipe(recipe.id)">
+          <p>{{ new Date(recipe.createdAt).toLocaleDateString() }}</p>
         </user-recipe-card>
       </div>
     </li>
@@ -29,8 +29,10 @@
 <script setup>
 import { computed, onMounted } from "vue";
 import { useStore } from "vuex";
+import { useRouter } from "vue-router";
 import UserRecipeCard from "./UserRecipeCard.vue";
 const store = useStore();
+const router = useRouter();
 
 onMounted(async () => {
   if (store.state.recipe.recipes.length === 0) {
@@ -45,5 +47,8 @@ const recipes = computed(() => {
 });
 const deleteRecipe = async (id) => {
   await store.dispatch("recipe/deleteRecipe", id);
+}
+const editRecipe = (id) => {
+  router.push(`/recipe/edit/${id}`);
 }
 </script>

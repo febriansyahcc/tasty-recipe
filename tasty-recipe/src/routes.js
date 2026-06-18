@@ -6,8 +6,9 @@ import UserPage from './components/pages/UserPage.vue'
 import Cookies from "js-cookie"
 import { store } from "./components/store/index";
 import NewRecipePage from './components/pages/NewRecipePage.vue'
+import EditRecipePage from './components/pages/EditRecipePage.vue'
 
-const checkAuth = async () => {
+export const checkAuth = async () => {
     const jwtCookie = Cookies.get("jwt");
     const expirationDate = Cookies.get("tokenExpirationDate");
     const userId = Cookies.get("UID");
@@ -18,7 +19,9 @@ const checkAuth = async () => {
                 idToken: jwtCookie,
                 expiresIn: expirationDate,
             });
-            await store.dispatch("auth/getUser", userId);
+            if (!store.state.auth.userLogin || !store.state.auth.userLogin.userId) {
+                await store.dispatch("auth/getUser", userId);
+            }
             return true;
         } else {
             store.commit("auth/setUserLogout");
@@ -49,4 +52,10 @@ export const routes = [
             (await checkAuth()) ? next() : next({ name: "login" });
         },
     },
+    {
+        path: "/recipe/edit/:id", name: "editRecipePage", component: EditRecipePage,
+        beforeEnter: async (to, from, next) => {
+            (await checkAuth()) ? next() : next({ name: "login" });
+        },
+    }
 ]

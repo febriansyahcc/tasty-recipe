@@ -73,5 +73,45 @@ export default {
                 console.log(err);
             }   
         },
+        async updateRecipe({ dispatch, rootState }, { id, newRecipe }) {
+            try {
+                const { data } = await axios.put(
+                    `https://vue-js-project-1f047-default-rtdb.firebaseio.com/recipes/${id}.json?auth=${rootState.auth.token}`, newRecipe);
+                await dispatch("getRecipeData")
+            } catch (error) {
+                console.log(error);
+            }
+        },
+        async toggleFavorite({ dispatch, rootState, state }, recipeId) {
+            try {
+                const userId = rootState.auth.userLogin.userId;
+                if (!userId) return;
+
+                // Find the recipe to toggle favorite on
+                const recipe = state.recipes.find(r => r.id === recipeId) || state.recipeDetail;
+                if (!recipe) return;
+
+                let likes = recipe.likes ? [...recipe.likes] : [];
+                const index = likes.indexOf(userId);
+
+                if (index > -1) {
+                    likes.splice(index, 1);
+                } else {
+                    likes.push(userId);
+                }
+
+                // Update the likes array in Firebase
+                await axios.put(
+                    `https://vue-js-project-1f047-default-rtdb.firebaseio.com/recipes/${recipeId}/likes.json?auth=${rootState.auth.token}`,
+                    likes
+                );
+
+                // Reload local data
+                await dispatch("getRecipeDetail", recipeId);
+                await dispatch("getRecipeData");
+            } catch (err) {
+                console.log(err);
+            }
+        }
     },
 };

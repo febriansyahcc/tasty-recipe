@@ -1,38 +1,53 @@
-# tasty-recipe
+# Tasty Recipe 🍳
 
-This template should help get you started developing with Vue 3 in Vite.
+Tasty Recipe is a modern recipe sharing web application built using Vue 3, Vite, Bootstrap, Vuex, and Vue Router. It allows users to register, log in, browse recipes, manage their own recipes, and bookmark their favorite dishes.
 
-## Recommended IDE Setup
+## Tech Stack
+* **Frontend**: Vue 3 (Composition API / `<script setup>`)
+* **Styling**: Bootstrap 5
+* **State Management**: Vuex
+* **Routing**: Vue Router
+* **HTTP Client**: Axios
+* **Session Storage**: Cookies (`js-cookie`)
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+---
 
-## Recommended Browser Setup
+## Minimal Setup
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+### Prerequisites
+Make sure you have [Node.js](https://nodejs.org/) installed (recommended version 20+).
 
-## Customize configuration
+### 1. Clone & Navigate
+Navigate to the project directory:
+```bash
+cd tasty-recipe
+```
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+### 2. Install Dependencies
+Install all required package dependencies:
+```bash
 npm install
 ```
 
-### Compile and Hot-Reload for Development
-
-```sh
+### 3. Run Development Server
+Launch the local development environment:
+```bash
 npm run dev
 ```
+Open your browser and navigate to the address shown in the terminal (typically `http://localhost:5173`).
 
-### Compile and Minify for Production
+---
 
-```sh
+## Production Build
+
+### Compile and Minify
+To compile the application for production deployment:
+```bash
 npm run build
+```
+
+### Preview Locally
+To preview the production build locally:
+```bash
+npm run preview
 ```

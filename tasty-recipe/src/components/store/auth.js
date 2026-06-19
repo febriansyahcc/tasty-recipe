@@ -33,7 +33,7 @@ export default {
     },
     actions: {
         async getRegisterData({ commit }, payload) {
-            const APIkey = "AIzaSyCnWd3fEIcN2Srpx_ZNT4RuIGE4LDjRT6E";
+            const APIkey = import.meta.env.VITE_FIREBASE_API_KEY;
             const authUrl =
                 "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="
             try {
@@ -73,7 +73,7 @@ export default {
             }
         },
         async getLoginData({ commit, dispatch }, payload) {
-            const APIkey = "AIzaSyCnWd3fEIcN2Srpx_ZNT4RuIGE4LDjRT6E";
+            const APIkey = import.meta.env.VITE_FIREBASE_API_KEY;
             const authUrl =
                 "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="
             try {
